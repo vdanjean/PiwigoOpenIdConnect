@@ -71,6 +71,7 @@ try {
     // Authentication flow
     if ($success) {
         oidc_login($oidc, $oidc->getTokenResponse(), false);
+	$_SESSION['connected_with'] = 'pwg_ui';
     } else {
         $_SESSION['page_warnings'][] = l10n('Login not successful, try again.');
     }
